@@ -1,0 +1,19 @@
+groups:
+  - name: airquality-model
+    rules:
+      - alert: ModelF1Low
+        expr: airquality_f1_macro < 0.68
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Качество модели упало"
+          description: "macro-F1 на последних пакетах = {{ $value | printf \"%.3f\" }} (в нормальном режиме около 0.76)"
+      - alert: FeatureDriftHigh
+        expr: airquality_feature_psi_max > 0.25
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Дрейф признаков"
+          description: "Максимальный PSI = {{ $value | printf \"%.2f\" }} (порог 0.25)"

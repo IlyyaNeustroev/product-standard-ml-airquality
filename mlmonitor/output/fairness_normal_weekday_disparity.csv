@@ -1,0 +1,5 @@
+﻿metric,worst_group,best_group,difference,ratio_min_max,fair_by_80%_rule
+accuracy,Вс,Пт,0.1686,0.8066,True
+f1_macro,Вс,Чт,0.0918,0.8826,True
+danger_TPR,Вт,Вс,0.456,0.523,False
+pred_danger_rate,Вт,Вс,0.0489,0.5158,False

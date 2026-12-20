@@ -1,0 +1,5 @@
+﻿metric,worst_group,best_group,difference,ratio_min_max,fair_by_80%_rule
+accuracy,зима,зима,0.0,1.0,True
+f1_macro,зима,зима,0.0,1.0,True
+danger_TPR,зима,зима,0.0,1.0,True
+pred_danger_rate,зима,зима,0.0,1.0,True

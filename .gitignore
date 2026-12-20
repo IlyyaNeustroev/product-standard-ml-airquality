@@ -236,6 +236,7 @@ ML/artifacts/
 ML/monitoring/
 ML/reports/
 
+
 # Инструменты
 .ruff_cache/
 .mypy_cache/
@@ -243,6 +244,9 @@ ML/reports/
 .coverage
 coverage.xml
 htmlcov/
+mlmonitor/data/
+mlmonitor/data/
+mlmonitor/output/**/*.html
 
 # VS Code: общие настройки проекта храним, личные — нет
 .vscode/*

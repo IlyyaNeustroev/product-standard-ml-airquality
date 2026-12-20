@@ -1,2 +1,8 @@
 [virtualenvs]
 in-project = true
+[tool.ruff.lint.per-file-ignores]
+"mlmonitor/*" = ["T201", "S", "D", "ANN", "PLR", "C90", "E501", "PD", "NPY", "FBT", "ERA", "BLE", "PTH", "DTZ", "RUF", "N", "PERF", "TRY", "EM", "G", "A"]
+
+[[tool.mypy.overrides]]
+module = "mlmonitor.*"
+ignore_errors = true

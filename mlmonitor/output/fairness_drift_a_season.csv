@@ -1,0 +1,2 @@
+﻿season,n,accuracy,f1_macro,danger_TPR,danger_FPR,pred_danger_rate
+зима,3600.0,0.6606,0.7179,0.8123,0.0065,0.5039

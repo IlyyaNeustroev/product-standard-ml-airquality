@@ -1,0 +1,5 @@
+﻿metric,worst_group,best_group,difference,ratio_min_max,fair_by_80%_rule
+accuracy,room_5,room_1,0.0361,0.952,True
+f1_macro,room_2,room_1,0.0778,0.8768,True
+danger_TPR,room_2,room_3,0.1112,0.8724,True
+pred_danger_rate,room_5,room_4,0.0305,0.7475,False

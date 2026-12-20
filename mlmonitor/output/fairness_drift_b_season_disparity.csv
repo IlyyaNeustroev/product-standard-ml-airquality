@@ -1,0 +1,5 @@
+﻿metric,worst_group,best_group,difference,ratio_min_max,fair_by_80%_rule
+accuracy,весна,зима,0.2149,0.7128,False
+f1_macro,весна,зима,0.2433,0.5878,False
+danger_TPR,зима,весна,0.1747,0.8253,True
+pred_danger_rate,зима,весна,0.1229,0.4329,False

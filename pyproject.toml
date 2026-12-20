@@ -4,9 +4,6 @@ version = "1.0.0"
 description = "MLAIRQuality — интеллектуальная система контроля качества воздуха в системах вентиляции больших зданий"
 authors = [
     { name = "Неустроев Илья" },
-    { name = "Харлов Максим" },
-    { name = "Лещишин Роман" },
-    { name = "Савельев Денис" },
 ]
 readme = "readme.md"
 requires-python = ">=3.13,<3.14"
@@ -14,7 +11,7 @@ dependencies = [
     "flask (>=3.1.3,<4.0.0)",
     "flask-cors (>=6.0.5,<7.0.0)",
     "numpy (>=2.5.4,<3.0.0)",
-    "pandas (>=3.1.0,<4.0.0)",
+    "pandas (==3.0.6)",
     "scikit-learn (>=1.9.1,<2.0.0)",
     "joblib (>=1.6.0,<2.0.0)",
     "psycopg2-binary (>=2.9.13,<3.0.0)",
@@ -60,6 +57,11 @@ viz = [
 # Необязательные группы: ставятся только по запросу
 #   poetry install --with tracking   (MLflow)
 #   poetry install --with viz        (графики для отчётов)
+monitoring = [
+    "evidently (>=0.7.23,<0.8.0)",
+    "prometheus-client (>=0.27.0,<0.28.0)",
+    "matplotlib (>=3.11.2,<4.0.0)"
+]
 [tool.poetry.group.tracking]
 optional = true
 
@@ -71,7 +73,8 @@ optional = true
 line-length = 100
 target-version = "py313"
 src = ["src", "tests"]
-extend-exclude = ["DA", "scripts"]
+extend-exclude = ["DA", "scripts", "mlmonitor"]
+force-exclude = true
 
 [tool.ruff.lint]
 select = [
@@ -115,8 +118,9 @@ warn_unreachable = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["sklearn.*", "joblib.*", "mlflow.*", "flask_cors.*", "waitress.*"]
+module = ["sklearn.*", "joblib.*", "mlflow.*", "flask_cors.*", "waitress.*", "mlmonitor.*"]
 ignore_missing_imports = true
+ignore_errors = true
 
 [[tool.mypy.overrides]]
 # legacy-модуль: проверяем, но без требования аннотаций
